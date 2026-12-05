@@ -1,0 +1,8 @@
+# Example only. Review paths and permissions on your Pi.
+# Keep the broker bound to loopback; connect remotely via SSH tunnel.
+
+listener 1883 127.0.0.1
+allow_anonymous false
+
+password_file /etc/mosquitto/passwd
+acl_file /etc/mosquitto/acl
