@@ -137,7 +137,25 @@ Install and configure Mosquitto using the example configuration files in `config
 
 ### 2. Configure credentials locally
 
-Edit `src/publisher.py` and `src/monitor.py` to supply the locally configured MQTT usernames and passwords, or adapt them to read credentials from environment variables before using this code outside a local prototype. Never commit actual credentials.
+The scripts read the MQTT password from the `CABINET_MQTT_PASSWORD` environment variable. The username defaults to `cabinet_device` in the publisher and `cabinet_viewer` in the monitor.
+
+On the Raspberry Pi (Bash), set the device credentials without putting the password directly in shell history:
+
+```bash
+export CABINET_MQTT_USERNAME=cabinet_device
+read -s -p "Device MQTT password: " CABINET_MQTT_PASSWORD; echo
+export CABINET_MQTT_PASSWORD
+```
+
+On macOS using the default Zsh shell, set the viewer credentials in the monitor terminal:
+
+```bash
+export CABINET_MQTT_USERNAME=cabinet_viewer
+read -s "CABINET_MQTT_PASSWORD?Viewer MQTT password: "
+export CABINET_MQTT_PASSWORD
+```
+
+These variables apply only to the terminal session in which they are set. Never commit real passwords or credential files.
 
 ### 3. Start the publisher on the Pi
 
@@ -156,7 +174,7 @@ Keep this SSH session open.
 
 ### 5. Start the monitor on the laptop
 
-In a separate laptop terminal:
+In a separate laptop terminal, set the viewer credentials as shown above, then run:
 
 ```bash
 python3 -m venv .venv
