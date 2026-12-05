@@ -1,0 +1,7 @@
+# Device may publish telemetry only.
+user cabinet_device
+topic write cabinet/01/status
+
+# Viewer may subscribe/read telemetry only.
+user cabinet_viewer
+topic read cabinet/01/status
